@@ -1,0 +1,25 @@
+﻿run_id,config_id,agent,impl,params_json,games,starts,wins,draws,losses,win_rate,score_rate,ci95_low,ci95_high,avg_plies,avg_move_seconds,avg_nodes_per_move
+RandvsMCTS,"MCTS(it=100,c=0.5) vs Random",MCTSAgent,basic,"{""c"":0.5,""iterations"":100,""root_policy"":""visits""}",40,20,37,0,3,0.925,0.925,0.8014,0.9742,39.38,0.403562,138.9
+RandvsMCTS,"MCTS(it=100,c=0.5) vs Random",RandomAgent,uniform_legal,{},40,20,3,0,37,0.075,0.075,0.0258,0.1986,39.38,4.6e-05,0.0
+RandvsMCTS,"MCTS(it=100,c=1) vs Random",MCTSAgent,basic,"{""c"":1.0,""iterations"":100,""root_policy"":""visits""}",40,20,38,0,2,0.95,0.95,0.835,0.9862,39.4,0.599339,138.7
+RandvsMCTS,"MCTS(it=100,c=1) vs Random",RandomAgent,uniform_legal,{},40,20,2,0,38,0.05,0.05,0.0138,0.165,39.4,7.1e-05,0.0
+RandvsMCTS,"MCTS(it=100,c=1.4) vs Random",MCTSAgent,basic,"{""c"":1.4,""iterations"":100,""root_policy"":""visits""}",40,20,37,0,3,0.925,0.925,0.8014,0.9742,38.83,0.623838,138.7
+RandvsMCTS,"MCTS(it=100,c=1.4) vs Random",RandomAgent,uniform_legal,{},40,20,3,0,37,0.075,0.075,0.0258,0.1986,38.83,7.2e-05,0.0
+RandvsMCTS,"MCTS(it=100,c=2) vs Random",MCTSAgent,basic,"{""c"":2.0,""iterations"":100,""root_policy"":""visits""}",40,20,38,0,2,0.95,0.95,0.835,0.9862,41.25,0.572376,140.1
+RandvsMCTS,"MCTS(it=100,c=2) vs Random",RandomAgent,uniform_legal,{},40,20,2,0,38,0.05,0.05,0.0138,0.165,41.25,7.1e-05,0.0
+RandvsMCTS,"MCTS(it=300,c=0.5) vs Random",MCTSAgent,basic,"{""c"":0.5,""iterations"":300,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,23.95,1.888531,524.3
+RandvsMCTS,"MCTS(it=300,c=0.5) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,23.95,5e-05,0.0
+RandvsMCTS,"MCTS(it=300,c=1) vs Random",MCTSAgent,basic,"{""c"":1.0,""iterations"":300,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,26.8,0.9178,530.7
+RandvsMCTS,"MCTS(it=300,c=1) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,26.8,2.6e-05,0.0
+RandvsMCTS,"MCTS(it=300,c=1.4) vs Random",MCTSAgent,basic,"{""c"":1.4,""iterations"":300,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,27.95,0.831662,532.4
+RandvsMCTS,"MCTS(it=300,c=1.4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,27.95,2.5e-05,0.0
+RandvsMCTS,"MCTS(it=300,c=2) vs Random",MCTSAgent,basic,"{""c"":2.0,""iterations"":300,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,27.85,0.827182,532.7
+RandvsMCTS,"MCTS(it=300,c=2) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,27.85,2.5e-05,0.0
+RandvsMCTS,"MCTS(it=500,c=0.5) vs Random",MCTSAgent,basic,"{""c"":0.5,""iterations"":500,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,19.7,1.382845,911.4
+RandvsMCTS,"MCTS(it=500,c=0.5) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,19.7,2.1e-05,0.0
+RandvsMCTS,"MCTS(it=500,c=1) vs Random",MCTSAgent,basic,"{""c"":1.0,""iterations"":500,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,21.25,1.405702,923.4
+RandvsMCTS,"MCTS(it=500,c=1) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,21.25,2.2e-05,0.0
+RandvsMCTS,"MCTS(it=500,c=1.4) vs Random",MCTSAgent,basic,"{""c"":1.4,""iterations"":500,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,24.2,1.397453,928.0
+RandvsMCTS,"MCTS(it=500,c=1.4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,24.2,2.3e-05,0.0
+RandvsMCTS,"MCTS(it=500,c=2) vs Random",MCTSAgent,basic,"{""c"":2.0,""iterations"":500,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,25.35,1.415968,930.7
+RandvsMCTS,"MCTS(it=500,c=2) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,25.35,2.4e-05,0.0

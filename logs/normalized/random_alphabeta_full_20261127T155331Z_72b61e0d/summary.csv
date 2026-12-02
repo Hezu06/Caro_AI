@@ -1,0 +1,3 @@
+﻿run_id,config_id,agent,impl,params_json,games,starts,wins,draws,losses,win_rate,score_rate,ci95_low,ci95_high,avg_plies,avg_move_seconds,avg_nodes_per_move
+random_alphabeta_full_20261127T155331Z_72b61e0d,d=2,AlphaBetaAgent,search,"{""depth"":2}",20,10,20,0,0,1.0,1.0,0.8389,1.0,11.0,0.037872,109.7
+random_alphabeta_full_20261127T155331Z_72b61e0d,d=2,RandomAgent,uniform_legal,"{""depth"":2}",20,10,0,0,20,0.0,0.0,0.0,0.1611,11.0,1.5e-05,0.0

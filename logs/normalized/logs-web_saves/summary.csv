@@ -1,0 +1,7 @@
+﻿run_id,config_id,agent,impl,params_json,games,starts,wins,draws,losses,win_rate,score_rate,ci95_low,ci95_high,avg_plies,avg_move_seconds,avg_nodes_per_move
+logs-web_saves,ai-ai,AlphaBetaAgent,search,"{""candidate_radius"":2,""depth"":2,""max_candidates"":20}",2,1,1,0,1,0.5,0.5,0.0945,0.9055,13.0,0.125686,96.8
+logs-web_saves,ai-ai,RandomAgent,uniform_legal,"{""seed"":11}",1,0,0,0,1,0.0,0.0,0.0,0.7935,9.0,2.2e-05,0.0
+logs-web_saves,ai-ai,MCTSAgent,basic,"{""iterations"":300,""max_candidates"":10,""rollout_depth"":4}",1,1,1,0,0,1.0,1.0,0.2065,1.0,17.0,0.388208,390.6
+logs-web_saves,human-ai,Human,search,{},6,6,1,2,3,0.1667,0.3333,0.0301,0.5635,44.17,0.0,0.0
+logs-web_saves,human-ai,AlphaBetaAgent,search,"{""candidate_radius"":2,""depth"":2,""max_candidates"":20}",4,0,2,1,1,0.5,0.625,0.15,0.85,41.5,0.27141,123.7
+logs-web_saves,human-ai,MCTSAgent,basic,"{""iterations"":300,""max_candidates"":10,""rollout_depth"":4}",2,0,1,1,0,0.5,0.75,0.0945,0.9055,49.5,0.250019,452.9

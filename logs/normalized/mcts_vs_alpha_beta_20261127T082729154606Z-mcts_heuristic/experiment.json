@@ -1,0 +1,379 @@
+{
+  "schema_version": 3,
+  "record_type": "manifest",
+  "run_id": "mcts_vs_alpha_beta_20261127T082729154606Z-mcts_heuristic",
+  "created_at": "2026-11-27T08:27:29.154606+00:00",
+  "finished_at": "2026-11-27T10:59:50.767204+00:00",
+  "board": {
+    "size": 9,
+    "win_length": 5
+  },
+  "coordinate_base": 0,
+  "seed_policy": {
+    "type": "per_game",
+    "note": "seed riêng cho từng ván"
+  },
+  "opening_plies": 0,
+  "conditions": [
+    {
+      "config_id": "i=100,c=0.5",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 100,
+            "exploration": 0.5,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 100,
+        "exploration": 0.5
+      }
+    },
+    {
+      "config_id": "i=300,c=0.5",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 300,
+            "exploration": 0.5,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 300,
+        "exploration": 0.5
+      }
+    },
+    {
+      "config_id": "i=500,c=0.5",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 500,
+            "exploration": 0.5,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 500,
+        "exploration": 0.5
+      }
+    },
+    {
+      "config_id": "i=100,c=1.0",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 100,
+            "exploration": 1.0,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 100,
+        "exploration": 1.0
+      }
+    },
+    {
+      "config_id": "i=300,c=1.0",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 300,
+            "exploration": 1.0,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 300,
+        "exploration": 1.0
+      }
+    },
+    {
+      "config_id": "i=500,c=1.0",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 500,
+            "exploration": 1.0,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 500,
+        "exploration": 1.0
+      }
+    },
+    {
+      "config_id": "i=100,c=1.4",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 100,
+            "exploration": 1.4,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 100,
+        "exploration": 1.4
+      }
+    },
+    {
+      "config_id": "i=300,c=1.4",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 300,
+            "exploration": 1.4,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 300,
+        "exploration": 1.4
+      }
+    },
+    {
+      "config_id": "i=500,c=1.4",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 500,
+            "exploration": 1.4,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 500,
+        "exploration": 1.4
+      }
+    },
+    {
+      "config_id": "i=100,c=2.0",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 100,
+            "exploration": 2.0,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 100,
+        "exploration": 2.0
+      }
+    },
+    {
+      "config_id": "i=300,c=2.0",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 300,
+            "exploration": 2.0,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 300,
+        "exploration": 2.0
+      }
+    },
+    {
+      "config_id": "i=500,c=2.0",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2,
+            "max_candidates": 20,
+            "candidate_radius": 2
+          }
+        },
+        "B": {
+          "agent": "MCTSAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 500,
+            "exploration": 2.0,
+            "max_candidates": 10,
+            "rollout_depth": 4
+          }
+        }
+      },
+      "parameters": {
+        "iterations": 500,
+        "exploration": 2.0
+      }
+    }
+  ],
+  "planned_games": 480,
+  "environment": {
+    "mcts_impl": [
+      "heuristic"
+    ],
+    "source_file": "mcts_vs_alpha_beta_20261127T082729154606Z.jsonl"
+  },
+  "provenance": {
+    "source_format": "jsonl_v1_v2",
+    "source_file": "logs/experiments/mcts_vs_alpha_beta_20261127T082729154606Z.jsonl"
+  },
+  "completed_games": 480
+}

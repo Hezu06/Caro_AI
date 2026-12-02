@@ -3,4 +3,17 @@ __pycache__/
 .venv/
 venv/
 *.log
+
+# Log thô: không đưa vào repo (xem logs/normalized/README.md)
 logs/*.json
+logs/experiments/
+
+# Bộ dữ liệu chính thức được track; chỉ bỏ các run chạy thử.
+logs/normalized/*/
+!logs/normalized/RandvsMCTS/
+!logs/normalized/RandvsMCTS-H/
+!logs/normalized/minimax_alphabeta_full_*/
+!logs/normalized/random_alphabeta_full_*/
+!logs/normalized/mcts_vs_alpha_beta_*082729*
+!logs/normalized/mcts_vs_alpha_beta_*092536*
+!logs/normalized/logs-web_saves/

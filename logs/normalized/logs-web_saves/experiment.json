@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "record_type": "manifest",
+  "run_id": "logs-web_saves",
+  "created_at": "2026-12-02T10:26:08.264659+00:00",
+  "board": {
+    "size": 9,
+    "win_length": 5
+  },
+  "coordinate_base": 0,
+  "seed_policy": {
+    "type": "unknown"
+  },
+  "opening_plies": 0,
+  "conditions": [
+    {
+      "config_id": "ai-ai",
+      "games": 2,
+      "players": {
+        "A": {
+          "agent": "various"
+        },
+        "B": {
+          "agent": "various"
+        }
+      }
+    },
+    {
+      "config_id": "human-ai",
+      "games": 6,
+      "players": {
+        "A": {
+          "agent": "various"
+        },
+        "B": {
+          "agent": "various"
+        }
+      }
+    }
+  ],
+  "planned_games": 8,
+  "environment": {},
+  "provenance": {
+    "source_format": "web_save_v1",
+    "note": "ván rời từ nút lưu ván của Web UI; không cùng một thí nghiệm, chỉ dùng để tra cứu"
+  },
+  "completed_games": 8
+}

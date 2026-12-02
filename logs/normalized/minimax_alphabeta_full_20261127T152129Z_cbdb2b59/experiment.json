@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "record_type": "manifest",
+  "run_id": "minimax_alphabeta_full_20261127T152129Z_cbdb2b59",
+  "created_at": "2026-12-02T10:25:53.773611+00:00",
+  "board": {
+    "size": 9,
+    "win_length": 5
+  },
+  "coordinate_base": 0,
+  "seed_policy": {
+    "type": "pair",
+    "base": 20261127
+  },
+  "opening_plies": 0,
+  "conditions": [
+    {
+      "config_id": "d=2",
+      "games": 20,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2
+          }
+        },
+        "B": {
+          "agent": "MinimaxAgent",
+          "impl": "search",
+          "params": {
+            "depth": 2
+          }
+        }
+      }
+    },
+    {
+      "config_id": "d=3",
+      "games": 20,
+      "players": {
+        "A": {
+          "agent": "AlphaBetaAgent",
+          "impl": "search",
+          "params": {
+            "depth": 3
+          }
+        },
+        "B": {
+          "agent": "MinimaxAgent",
+          "impl": "search",
+          "params": {
+            "depth": 3
+          }
+        }
+      }
+    }
+  ],
+  "planned_games": 40,
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "provenance": {
+    "source_format": "legacy_folder_v1",
+    "original": {
+      "schema_version": 1,
+      "smoke_test": false,
+      "planned_games": 40,
+      "depths": [
+        2,
+        3
+      ],
+      "games_per_first_agent_at_each_depth": 10,
+      "base_seed": 20261127,
+      "max_candidates": 20,
+      "candidate_radius": 2,
+      "random_tie_break": true,
+      "board_size": 9,
+      "win_length": 5,
+      "python_version": "3.11.9",
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "coordinate_base": 0,
+      "timing_source": "agent.last_stats.elapsed_seconds"
+    }
+  },
+  "completed_games": 40
+}
