@@ -5,9 +5,9 @@ implementation, not a patch against an existing repository. Requires Python 3.10
 no third-party packages are required.
 
 Implemented: board rules, engine, agent interface/statistics, shared evaluator and
-candidate policy, separate MiniMax and Alpha-Beta search, random/human adapters,
-CLI, comparison script and tests. MCTS, heuristic MCTS, CustomTkinter GUI and
-plotting are future modules; the interfaces below support adding them.
+candidate policy, separate MiniMax and Alpha-Beta search, MCTS (UCT) and a
+bitboard MCTS heuristic, random/human adapters, a Web UI, a CustomTkinter GUI,
+and comparison scripts.
 
 ## Run
 
@@ -15,10 +15,7 @@ From the extracted `Caro_AI` folder:
 
 ```sh
 python main.py
-python main.py --x minimax --o alpha-beta --depth 2 --max-candidates 12 --radius 2
-python main.py --x human --o alpha-beta --log decisions.log
-python -m unittest discover -s tests -v
-python -m experiments.compare_search --depth 2 --repeats 3
+python main.py --customtkinter
 ```
 
 Human input uses `row column`, e.g. `4 4`. Coordinates are zero-based.
@@ -104,10 +101,10 @@ they exclude tactical checks during candidate ordering. Each call resets stats.
 `cutoffs` counts events with at least one unsearched sibling, not skipped subtrees'
 unknown node counts. Random/human agents report zero search nodes and depth.
 
-The comparison script checks identical moves and scores and no increase in
-Alpha-Beta's node count. It alternates execution order and writes all measurements
-to CSV. Included CSV files are measured results from this execution environment,
-not estimates. See [docs/RESULTS.md](docs/RESULTS.md).
+The figures in [docs/RESULTS.md](docs/RESULTS.md) are measured results from this
+execution environment, not estimates. The full experiment dataset — 1.988 games
+across seven runs, with per-move search statistics — is published under
+[logs/normalized/](logs/normalized/README.md); see that file for the format and
+for a standalone integrity check.
 
-For integration contracts and adding MCTS or a GUI adapter, see
-[docs/INTERFACES.md](docs/INTERFACES.md).
+For integration contracts, see [docs/INTERFACES.md](docs/INTERFACES.md).

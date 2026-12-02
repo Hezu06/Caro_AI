@@ -3,7 +3,6 @@
 Python 3.12.14, Linux x86_64.
 
 Three repetitions per position, candidate cap 12, radius 2; times below are medians.
-The exact move histories are defined in `experiments/compare_search.py`.
 
 | Depth | Position | MiniMax nodes | Alpha-Beta nodes | Fewer nodes | MiniMax ms | Alpha-Beta ms |
 |---|---|---:|---:|---:|---:|---:|

@@ -8,6 +8,9 @@ venv/
 logs/*.json
 logs/experiments/
 
+# Tooling sinh log: chỉ dùng nội bộ, dữ liệu đã công bố ở logs/normalized/
+experiments/
+
 # Bộ dữ liệu chính thức được track; chỉ bỏ các run chạy thử.
 logs/normalized/*/
 !logs/normalized/RandvsMCTS/

@@ -14,8 +14,7 @@
 | `src/evaluation/evaluator.py` | Shared root-perspective evaluation |
 | `src/agents/random_agent.py` | Seeded random baseline |
 | `src/agents/human_agent.py` | Callback adapter for human input |
-| `src/ui/cli.py` | Console input, rendering and configuration |
-| `experiments/compare_search.py` | Same-position MiniMax/Alpha-Beta comparison |
+| `src/ui/web_server.py` | Local HTTP server for the Web UI |
 
 ## BoardState protocol
 
@@ -75,11 +74,12 @@ human = HumanAgent(move_provider)
 # move_provider(board_snapshot, player) returns a legal (row, col).
 ```
 
-The callback receives its own copy. This supports CLI input or a synchronous
-adapter. A future event-driven GUI should store the clicked move and call
-`engine.play(move)` from its event handler. Run AI searches on a worker with a
-board snapshot and apply their result on the UI thread only if the game has not
-changed. No GUI is included in this package.
+The callback receives its own copy. This supports a synchronous adapter.
+An event-driven GUI should store the clicked move and call `engine.play(move)`
+from its event handler. Run AI searches on a worker with a board snapshot and
+apply their result on the UI thread only if the game has not changed. Two
+front-ends are provided: `src/ui/web_server.py` (Web UI) and
+`src/ui/gui_customtkinter.py` (desktop GUI).
 
 Agent objects hold per-call mutable statistics and are not thread-safe. Use a
 separate instance per concurrent search. Board input is copied by the agents'
