@@ -1,7 +1,7 @@
 """
 Web Server cho Giao diện Hand-Drawn Sketchbook Caro 9x9.
 Sử dụng thư viện chuẩn http.server (không phụ thuộc package ngoài).
-Kết nối giao diện web với AlphaBetaAgent, MinimaxAgent, RandomAgent và MCTSAgent.
+Kết nối giao diện web với AlphaBetaAgent, MinimaxAgent, RandomAgent, MCTSAgent và MCTSHeuristicAgent.
 """
 import os
 import json
@@ -17,6 +17,7 @@ from src.config import X, O, EMPTY, BOARD_SIZE, DEFAULT_DEPTH, DEFAULT_MAX_CANDI
 from src.core.board import Board
 from src.agents import AlphaBetaAgent, MinimaxAgent, RandomAgent
 from src.agents.mcts_agent import MCTSAgent
+from src.agents.mcts_heuristic_agent import MCTSHeuristicAgent
 
 WEB_DIR = os.path.join(os.path.dirname(__file__), "web")
 LOG_DIR = Path(__file__).resolve().parents[2] / "logs"
@@ -83,15 +84,24 @@ class CaroWebHandler(SimpleHTTPRequestHandler):
                     agent = MinimaxAgent(depth=depth, max_candidates=max_cand)
                 elif algorithm == "random":
                     agent = RandomAgent()
-                elif algorithm == "mcts":
+                elif algorithm in ("mcts", "mcts-heuristic"):
                     iterations = data.get("iterations", 300)
                     exploration = data.get("exploration", 0.65)
                     if type(exploration) not in (int, float):
-                        raise ValueError("exploration must be a finite non-negative number")
-                    agent = MCTSAgent(
-                        iterations=iterations, exploration=exploration,
-                        root_policy=data.get("root_policy", "visits"),
-                    )
+                        raise ValueError("exploration must be a number")
+                    options = {
+                        "iterations": iterations,
+                        "exploration": exploration,
+                        "root_policy": data.get("root_policy", "visits"),
+                    }
+                    if algorithm == "mcts-heuristic":
+                        agent = MCTSHeuristicAgent(
+                            **options,
+                            max_candidates=10 if max_cand is None else max_cand,
+                            rollout_depth=data.get("rollout_depth", 4),
+                        )
+                    else:
+                        agent = MCTSAgent(**options)
                 else:
                     agent = AlphaBetaAgent(depth=depth, max_candidates=max_cand)
 
