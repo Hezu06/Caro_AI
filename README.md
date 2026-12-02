@@ -120,9 +120,12 @@ standard library.
 python -m experiments.run_benchmarks --games 40 \
     --match "mcts:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
 python -m experiments.run_benchmarks --games 40 \
-    --match "minimax:depth=2|3 vs alphabeta:depth=2|3"
+    --match "minimax:depth=2 vs alphabeta:depth=2"
 python -m experiments.run_benchmarks --resume logs/experiments/run_<timestamp>_seed<seed>
 ```
+
+Plain MiniMax does no pruning, so one move at `depth=3` costs seconds. Keep
+`--games` small when sweeping depths above 2.
 
 Each run creates `logs/experiments/run_<timestamp>_seed<seed>/` with
 `experiment.json`, `games.jsonl` (one game per line, the source of truth), and
