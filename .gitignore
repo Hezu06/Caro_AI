@@ -8,8 +8,11 @@ venv/
 logs/*.json
 logs/experiments/
 
-# Tooling sinh log: chỉ dùng nội bộ, dữ liệu đã công bố ở logs/normalized/
-experiments/
+# Tooling sinh log: chỉ đưa lên phần cần để chạy lại thí nghiệm.
+experiments/*
+!experiments/__init__.py
+!experiments/log_schema.py
+!experiments/run_benchmarks.py
 
 # Bộ dữ liệu chính thức được track; chỉ bỏ các run chạy thử.
 logs/normalized/*/
