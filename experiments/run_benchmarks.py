@@ -44,6 +44,7 @@ import json
 import os
 import platform
 import random
+import re
 import subprocess
 import sys
 import time
@@ -292,6 +293,23 @@ def machine_info() -> dict:
             "cpu": cpu, "logical_cpus": os.cpu_count(), "git_commit": commit}
 
 
+def portable_command(argv: list[str]) -> str:
+    """Command line without local paths, so logs can be published.
+
+    ``sys.argv[0]`` and option values such as ``--run-dir`` are absolute on most
+    machines. Replace the script with its module name and every absolute path
+    with its last component, keeping the invocation readable.
+    """
+    parts = list(argv)
+    if parts:
+        parts[0] = "python -m experiments." + Path(parts[0]).stem
+    text = " ".join(parts)
+    # Drive-letter paths (may contain spaces in the user profile name).
+    text = re.sub(r"[A-Za-z]:[\\/][^\s]*?(?=\s--|\s[A-Za-z-]+=|$|\s[A-Za-z]+:)",
+                  lambda m: m.group(0).replace("\\", "/").rsplit("/", 1)[-1], text)
+    return text
+
+
 def build_manifest(args, configs: dict, run_id: str, planned_games: int) -> dict:
     conditions = []
     for index, (config_id, config) in enumerate(configs.items()):
@@ -326,7 +344,7 @@ def build_manifest(args, configs: dict, run_id: str, planned_games: int) -> dict
         "completed_games": 0,
         "environment": machine_info(),
         "provenance": {"generator": "experiments.run_benchmarks",
-                       "command": " ".join(sys.argv)},
+                       "command": portable_command(sys.argv)},
     }
 
 
