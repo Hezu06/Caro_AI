@@ -1107,6 +1107,7 @@
                 <button class="mini-pill active" data-algo="alpha-beta" type="button">Alpha-Beta</button>
                 <button class="mini-pill" data-algo="minimax" type="button">MiniMax</button>
                 <button class="mini-pill" data-algo="mcts" type="button">MCTS</button>
+                <button class="mini-pill" data-algo="mcts-heuristic" type="button">MCTS Heuristic</button>
                 <button class="mini-pill" data-algo="random" type="button">Random</button>
               </div>
             </div>
@@ -1131,6 +1132,7 @@
                 <button class="mini-pill active-blue" data-algo="alpha-beta" type="button">Alpha-Beta</button>
                 <button class="mini-pill" data-algo="minimax" type="button">MiniMax</button>
                 <button class="mini-pill" data-algo="mcts" type="button">MCTS</button>
+                <button class="mini-pill" data-algo="mcts-heuristic" type="button">MCTS Heuristic</button>
                 <button class="mini-pill" data-algo="random" type="button">Random</button>
               </div>
             </div>
@@ -1152,6 +1154,7 @@
                 <button class="mini-pill active-green" data-algo="alpha-beta" type="button">Alpha-Beta</button>
                 <button class="mini-pill" data-algo="minimax" type="button">MiniMax</button>
                 <button class="mini-pill" data-algo="mcts" type="button">MCTS</button>
+                <button class="mini-pill" data-algo="mcts-heuristic" type="button">MCTS Heuristic</button>
                 <button class="mini-pill" data-algo="random" type="button">Random</button>
               </div>
             </div>
@@ -2130,6 +2133,10 @@
     /* =========================================================================
        5. APPLICATION STATE & UI CONTROLLER
        ========================================================================= */
+    const mctsAgentClasses = new Map([
+      ['mcts', 'MCTSAgent'],
+      ['mcts-heuristic', 'MCTSHeuristicAgent']
+    ]);
     const defaultMctsOptions = { exploration: 0.65, iterations: 300, root_policy: 'visits' };
     const state = {
       mode: 'human-ai',     // 'human-ai' | 'ai-ai'
@@ -2410,9 +2417,10 @@
       function formatAlgo(algo, depth, mctsOptions) {
         if (algo === 'alpha-beta') return `Alpha-Beta (d=${depth})`;
         if (algo === 'minimax') return `MiniMax (d=${depth})`;
-        if (algo === 'mcts') {
+        if (mctsAgentClasses.has(algo)) {
+          const label = algo === 'mcts-heuristic' ? 'MCTS Heuristic' : 'MCTS';
           const policyLabel = mctsOptions.root_policy === 'visits' ? 'N' : 'W/N';
-          return `MCTS (C=${mctsOptions.exploration}, I=${mctsOptions.iterations}, ${policyLabel})`;
+          return `${label} (C=${mctsOptions.exploration}, I=${mctsOptions.iterations}, ${policyLabel})`;
         }
         return 'RandomBot';
       }
@@ -2489,12 +2497,12 @@
       els.aiAiSettings.classList.toggle('hidden', state.mode !== 'ai-ai');
       els.aiPauseBtn.classList.toggle('hidden', state.mode !== 'ai-ai');
       els.aiStepBtn.classList.toggle('hidden', state.mode !== 'ai-ai');
-      document.getElementById('depthPills').parentElement.classList.toggle('hidden', state.algorithm === 'mcts');
-      document.getElementById('botXDepthPills').parentElement.classList.toggle('hidden', state.botXAlgo === 'mcts');
-      document.getElementById('botODepthPills').parentElement.classList.toggle('hidden', state.botOAlgo === 'mcts');
-      mctsPanels.human.classList.toggle('hidden', state.algorithm !== 'mcts');
-      mctsPanels.x.classList.toggle('hidden', state.botXAlgo !== 'mcts');
-      mctsPanels.o.classList.toggle('hidden', state.botOAlgo !== 'mcts');
+      document.getElementById('depthPills').parentElement.classList.toggle('hidden', mctsAgentClasses.has(state.algorithm));
+      document.getElementById('botXDepthPills').parentElement.classList.toggle('hidden', mctsAgentClasses.has(state.botXAlgo));
+      document.getElementById('botODepthPills').parentElement.classList.toggle('hidden', mctsAgentClasses.has(state.botOAlgo));
+      mctsPanels.human.classList.toggle('hidden', !mctsAgentClasses.has(state.algorithm));
+      mctsPanels.x.classList.toggle('hidden', !mctsAgentClasses.has(state.botXAlgo));
+      mctsPanels.o.classList.toggle('hidden', !mctsAgentClasses.has(state.botOAlgo));
 
       // Pause/Resume button text
       if (state.mode === 'ai-ai') {
@@ -2583,10 +2591,15 @@
       const seat = isBotMatch ? (isX ? 'x' : 'o') : 'human';
       const algorithm = isBotMatch ? (isX ? state.botXAlgo : state.botOAlgo) : state.algorithm;
       const depth = isBotMatch ? (isX ? state.botXDepth : state.botODepth) : state.depth;
-      const config = algorithm === 'mcts'
-        ? { ...state.mctsOptions[seat], max_candidates: 10, rollout_depth: 4 }
-        : ['alpha-beta', 'minimax'].includes(algorithm)
-          ? { depth, max_candidates: 20, candidate_radius: 2 } : {};
+      let config = {};
+      if (mctsAgentClasses.has(algorithm)) {
+        config = { ...state.mctsOptions[seat] };
+        if (algorithm === 'mcts-heuristic') {
+          Object.assign(config, { max_candidates: 10, rollout_depth: 4 });
+        }
+      } else if (['alpha-beta', 'minimax'].includes(algorithm)) {
+        config = { depth, max_candidates: 20, candidate_radius: 2 };
+      }
       return { agent: algorithm, config };
     }
 
@@ -2706,6 +2719,7 @@
         const player = state.turn;
         let moveAgent = getPlayerConfig(player);
         const { agent: algo, config: options } = moveAgent;
+        const expectedMctsAgent = mctsAgentClasses.get(algo);
         let move = null;
         let moveStats = null;
         try {
@@ -2723,8 +2737,8 @@
           });
           const data = await res.json();
           if (mySession !== state.sessionId) return;
-          if (algo === 'mcts' && (
-            !res.ok || !data.success || !data.move || data.stats?.algorithm !== 'MCTSAgent'
+          if (expectedMctsAgent && (
+            !res.ok || !data.success || !data.move || data.stats?.algorithm !== expectedMctsAgent
           )) {
             throw new Error(data.error || 'MCTS returned no move');
           }
@@ -2735,9 +2749,9 @@
           }
         } catch (err) {
           if (mySession !== state.sessionId) return;
-          if (algo === 'mcts') {
-            console.warn('MCTS move failed', err);
-            setStatus('MCTS could not play. Check the Python server, then restart the match.');
+          if (expectedMctsAgent) {
+            console.warn(`${expectedMctsAgent} move failed`, err);
+            setStatus(`${expectedMctsAgent} could not play. Check the MCTS settings and Python server, then restart the match.`);
             return;
           }
           console.warn('Python server not responding, using fallback JS AI', err);
