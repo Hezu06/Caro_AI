@@ -36,3 +36,19 @@ Muốn mở giao diện desktop thay cho Sketchbook, chạy `uv run --locked pyt
 | [`src/ui/`](src/ui/) | Giao diện Sketchbook, máy chủ Web và giao diện CustomTkinter. |
 | [`docs/`](docs/) | Ghi chú kỹ thuật và kết quả so sánh MiniMax/Alpha-Beta từ phiên bản trước. |
 
+## Bộ dữ liệu thực nghiệm
+
+[`logs/normalized/`](logs/normalized/README.md) chứa 1.988 ván giữa các agent, dưới dạng một ván một dòng JSON (`games.jsonl`) cùng manifest mô tả cấu hình và các bảng CSV dẫn xuất. Mỗi ván đã được dựng lại trên bàn cờ thật trước khi ghi, nên chuỗi nước đi luôn tái hiện đúng bên thắng. Xem README trong thư mục đó để biết định dạng và cách tự kiểm tra.
+
+## Chạy lại thực nghiệm
+
+[`experiments/run_benchmarks.py`](experiments/run_benchmarks.py) chạy các cặp đấu và ghi log cùng định dạng với bộ dữ liệu trên. Chỉ cần thư viện chuẩn.
+
+```sh
+python -m experiments.run_benchmarks --games 40 \
+    --match "mcts:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+python -m experiments.run_benchmarks --games 40 \
+    --match "minimax:depth=2 vs alphabeta:depth=2"
+```
+
+Mỗi lần chạy tạo thư mục `logs/experiments/run_<thời gian>_seed<seed>/`. Cùng seed cho ra cùng nước đi và cùng kết quả; chỉ thời gian đo được là khác. MiniMax không cắt tỉa nên một nước ở độ sâu 3 tốn vài giây — giữ `--games` nhỏ khi quét độ sâu lớn hơn 2.
