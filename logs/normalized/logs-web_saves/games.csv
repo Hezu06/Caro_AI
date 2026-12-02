@@ -1,9 +1,9 @@
 ﻿run_id,game_id,config_id,game_index,pair_index,first_side,agent_x,agent_o,winner_side,winner_agent,reason,move_count,duration_seconds
-logs-web_saves,20261126T034944_d85a9c02,ai-ai,0,0,X,AlphaBetaAgent,RandomAgent,X,,five_in_a_row,9,0.330888
-logs-web_saves,20261127T075215_b297f3da,ai-ai,0,0,X,MCTSAgent,AlphaBetaAgent,X,,five_in_a_row,17,9.839
-logs-web_saves,20261127T075313_817d0202,human-ai,0,0,X,Human,AlphaBetaAgent,O,,five_in_a_row,16,22.082
-logs-web_saves,20261127T075439_45f8cfa7,human-ai,0,0,X,Human,AlphaBetaAgent,O,,five_in_a_row,40,83.665
-logs-web_saves,20261127T075546_ba01b599,human-ai,0,0,X,Human,MCTSAgent,O,,five_in_a_row,18,24.729
+logs-web_saves,20261126T034944_d85a9c02,ai-ai,0,0,X,AlphaBetaAgent,RandomAgent,X,AlphaBetaAgent,five_in_a_row,9,0.330888
+logs-web_saves,20261127T075215_b297f3da,ai-ai,0,0,X,MCTSAgent,AlphaBetaAgent,X,MCTSAgent,five_in_a_row,17,9.839
+logs-web_saves,20261127T075313_817d0202,human-ai,0,0,X,Human,AlphaBetaAgent,O,AlphaBetaAgent,five_in_a_row,16,22.082
+logs-web_saves,20261127T075439_45f8cfa7,human-ai,0,0,X,Human,AlphaBetaAgent,O,AlphaBetaAgent,five_in_a_row,40,83.665
+logs-web_saves,20261127T075546_ba01b599,human-ai,0,0,X,Human,MCTSAgent,O,MCTSAgent,five_in_a_row,18,24.729
 logs-web_saves,20261127T075828_bc36f5c4,human-ai,0,0,X,Human,MCTSAgent,,,board_full,81,143.247
-logs-web_saves,20261127T075935_30583ab2,human-ai,0,0,X,Human,AlphaBetaAgent,X,,five_in_a_row,29,61.768
+logs-web_saves,20261127T075935_30583ab2,human-ai,0,0,X,Human,AlphaBetaAgent,X,Human,five_in_a_row,29,61.768
 logs-web_saves,20261127T080150_07f636bd,human-ai,0,0,X,Human,AlphaBetaAgent,,,board_full,81,132.711
