@@ -7,7 +7,7 @@ no third-party packages are required.
 Implemented: board rules, engine, agent interface/statistics, shared evaluator and
 candidate policy, separate MiniMax and Alpha-Beta search, MCTS (UCT) and a
 bitboard MCTS heuristic, random/human adapters, a Web UI, a CustomTkinter GUI,
-and comparison scripts.
+and a benchmark runner.
 
 ## Run
 
@@ -108,3 +108,23 @@ across seven runs, with per-move search statistics — is published under
 for a standalone integrity check.
 
 For integration contracts, see [docs/INTERFACES.md](docs/INTERFACES.md).
+
+## Experiments
+
+`experiments/run_benchmarks.py` plays reproducible matches and writes the same
+schema-v3 logs as the published dataset (see
+[logs/normalized/README.md](logs/normalized/README.md)). It needs only the
+standard library.
+
+```sh
+python -m experiments.run_benchmarks --games 40 \
+    --match "mcts:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+python -m experiments.run_benchmarks --games 40 \
+    --match "minimax:depth=2|3 vs alphabeta:depth=2|3"
+python -m experiments.run_benchmarks --resume logs/experiments/run_<timestamp>_seed<seed>
+```
+
+Each run creates `logs/experiments/run_<timestamp>_seed<seed>/` with
+`experiment.json`, `games.jsonl` (one game per line, the source of truth), and
+`games.csv`, `moves.csv`, `summary.csv` derived from it. Bot names and parameters
+per side: see `python -m experiments.run_benchmarks --help`.
