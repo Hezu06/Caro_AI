@@ -1,0 +1,5 @@
+﻿run_id,config_id,agent,impl,params_json,games,starts,wins,draws,losses,win_rate,score_rate,ci95_low,ci95_high,avg_plies,avg_move_seconds,avg_nodes_per_move
+minimax_alphabeta_full_20261127T152129Z_cbdb2b59,d=2,AlphaBetaAgent,search,"{""depth"":2}",20,10,0,16,4,0.0,0.4,0.0,0.1611,73.1,0.07123,144.0
+minimax_alphabeta_full_20261127T152129Z_cbdb2b59,d=2,MinimaxAgent,search,"{""depth"":2}",20,10,4,16,0,0.2,0.6,0.0807,0.416,73.1,0.173264,359.7
+minimax_alphabeta_full_20261127T152129Z_cbdb2b59,d=3,AlphaBetaAgent,search,"{""depth"":3}",20,10,6,8,6,0.3,0.5,0.1455,0.519,43.6,0.637577,1399.2
+minimax_alphabeta_full_20261127T152129Z_cbdb2b59,d=3,MinimaxAgent,search,"{""depth"":3}",20,10,6,8,6,0.3,0.5,0.1455,0.519,43.6,3.10778,7146.0

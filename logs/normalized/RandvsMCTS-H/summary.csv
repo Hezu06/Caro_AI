@@ -1,0 +1,25 @@
+﻿run_id,config_id,agent,impl,params_json,games,starts,wins,draws,losses,win_rate,score_rate,ci95_low,ci95_high,avg_plies,avg_move_seconds,avg_nodes_per_move
+RandvsMCTS-H,"MCTSH(it=100,c=0.5,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":0.5,""iterations"":100,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,10.2,0.035092,115.7
+RandvsMCTS-H,"MCTSH(it=100,c=0.5,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,10.2,1.6e-05,0.0
+RandvsMCTS-H,"MCTSH(it=100,c=1,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":1.0,""iterations"":100,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,9.95,0.037294,110.0
+RandvsMCTS-H,"MCTSH(it=100,c=1,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,9.95,1.7e-05,0.0
+RandvsMCTS-H,"MCTSH(it=100,c=1.4,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":1.4,""iterations"":100,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,9.8,0.036318,105.0
+RandvsMCTS-H,"MCTSH(it=100,c=1.4,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,9.8,1.6e-05,0.0
+RandvsMCTS-H,"MCTSH(it=100,c=2,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":2.0,""iterations"":100,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,9.65,0.035702,103.9
+RandvsMCTS-H,"MCTSH(it=100,c=2,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,9.65,1.5e-05,0.0
+RandvsMCTS-H,"MCTSH(it=300,c=0.5,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":0.5,""iterations"":300,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,12.2,0.146297,479.8
+RandvsMCTS-H,"MCTSH(it=300,c=0.5,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,12.2,2e-05,0.0
+RandvsMCTS-H,"MCTSH(it=300,c=1,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":1.0,""iterations"":300,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,12.05,0.230186,477.5
+RandvsMCTS-H,"MCTSH(it=300,c=1,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,12.05,2.8e-05,0.0
+RandvsMCTS-H,"MCTSH(it=300,c=1.4,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":1.4,""iterations"":300,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,11.95,0.157517,464.1
+RandvsMCTS-H,"MCTSH(it=300,c=1.4,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,11.95,2.2e-05,0.0
+RandvsMCTS-H,"MCTSH(it=300,c=2,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":2.0,""iterations"":300,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,11.8,0.319074,467.7
+RandvsMCTS-H,"MCTSH(it=300,c=2,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,11.8,4e-05,0.0
+RandvsMCTS-H,"MCTSH(it=500,c=0.5,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":0.5,""iterations"":500,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,13.2,0.515083,873.2
+RandvsMCTS-H,"MCTSH(it=500,c=0.5,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,13.2,4.2e-05,0.0
+RandvsMCTS-H,"MCTSH(it=500,c=1,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":1.0,""iterations"":500,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,12.65,0.505733,883.2
+RandvsMCTS-H,"MCTSH(it=500,c=1,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,12.65,3.7e-05,0.0
+RandvsMCTS-H,"MCTSH(it=500,c=1.4,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":1.4,""iterations"":500,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,12.7,0.407769,851.2
+RandvsMCTS-H,"MCTSH(it=500,c=1.4,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,12.7,3.2e-05,0.0
+RandvsMCTS-H,"MCTSH(it=500,c=2,k=10,rd=4) vs Random",MCTSHeuristicAgent,heuristic,"{""c"":2.0,""iterations"":500,""max_candidates"":10,""rollout_depth"":4,""root_policy"":""visits""}",40,20,40,0,0,1.0,1.0,0.9124,1.0,12.7,0.423832,861.6
+RandvsMCTS-H,"MCTSH(it=500,c=2,k=10,rd=4) vs Random",RandomAgent,uniform_legal,{},40,20,0,0,40,0.0,0.0,0.0,0.0876,12.7,3.5e-05,0.0

@@ -1,0 +1,497 @@
+{
+  "schema_version": 3,
+  "record_type": "manifest",
+  "run_id": "RandvsMCTS-H",
+  "created_at": "2026-11-30T02:04:01",
+  "finished_at": "2026-11-30T02:16:19",
+  "board": {
+    "size": 9,
+    "win_length": 5
+  },
+  "coordinate_base": 0,
+  "seed_policy": {
+    "type": "pair",
+    "base": 2024,
+    "opponent_offset": 10000,
+    "note": "pair i uses seed = base_seed + i for both games of the pair; subject bot seed = pair seed, opponent bot seed = pair seed + 10000, unless the bot spec sets its own seed; Minimax/AlphaBeta tie-break uses random.seed(pair seed) at the start of each game"
+  },
+  "opening_plies": 0,
+  "conditions": [
+    {
+      "config_id": "MCTSH(it=100,c=0.5,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 100,
+            "c": 0.5,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=100,c=1,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 100,
+            "c": 1.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=100,c=1.4,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 100,
+            "c": 1.4,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=100,c=2,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 100,
+            "c": 2.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=300,c=0.5,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 300,
+            "c": 0.5,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=300,c=1,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 300,
+            "c": 1.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=300,c=1.4,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 300,
+            "c": 1.4,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=300,c=2,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 300,
+            "c": 2.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=500,c=0.5,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 500,
+            "c": 0.5,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=500,c=1,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 500,
+            "c": 1.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=500,c=1.4,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 500,
+            "c": 1.4,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    },
+    {
+      "config_id": "MCTSH(it=500,c=2,k=10,rd=4) vs Random",
+      "games": 40,
+      "players": {
+        "A": {
+          "agent": "MCTSHeuristicAgent",
+          "impl": "heuristic",
+          "params": {
+            "iterations": 500,
+            "c": 2.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          }
+        },
+        "B": {
+          "agent": "RandomAgent",
+          "impl": "uniform_legal",
+          "params": {}
+        }
+      }
+    }
+  ],
+  "planned_games": 480,
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_cpus": 20,
+    "memory_gb": null,
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "git_commit": "c0ea7a757b3011258d99f8fca26c6b9043425ec5"
+  },
+  "provenance": {
+    "source_format": "benchmark_bundle_v0",
+    "original": {
+      "started_at": "2026-11-30T02:04:01",
+      "finished_at": "2026-11-30T02:16:19",
+      "elapsed_seconds_this_session": 737.5,
+      "resumed": false,
+      "command": "experiments/run_benchmarks.py --games 40 --match mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random",
+      "machine": {
+        "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+        "logical_cpus": 20,
+        "memory_gb": null,
+        "os": "Windows-10-10.0.26300-SP0",
+        "python": "3.11.9",
+        "git_commit": "c0ea7a757b3011258d99f8fca26c6b9043425ec5"
+      },
+      "board": "9x9, 5 in a row (overline and blocked-both-ends count as win)",
+      "games_per_config": 40,
+      "pairs_per_config": 20,
+      "total_games": 480,
+      "base_seed": 2024,
+      "seed_scheme": "pair i uses seed = base_seed + i for both games of the pair; subject bot seed = pair seed, opponent bot seed = pair seed + 10000, unless the bot spec sets its own seed; Minimax/AlphaBeta tie-break uses random.seed(pair seed) at the start of each game",
+      "opening": "none: both bots play from the first move on an empty board",
+      "time_limit": "none: MCTS is bounded by iteration count, Minimax/Alpha-Beta by depth, Random is instant; per-move time measured with time.perf_counter()",
+      "result_extraction": "result is from the subject (bot A) view: win / draw (full board) / loss; win_rate = wins / games; score_rate = (wins + 0.5 * draws) / games; win_rate_ci95 = Wilson 95% interval; avg_move_time_s = total thinking time of subject / number of subject moves",
+      "parallel_workers": 1,
+      "timing_note": "with workers > 1 processes compete for CPU and per-move times are inflated; use --workers 1 (or <= physical cores) for clean timing",
+      "matches": [
+        "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+      ],
+      "bots": {
+        "MCTSH(it=100,c=0.5,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 100,
+            "c": 0.5,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=100,c=1,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 100,
+            "c": 1.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=100,c=1.4,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 100,
+            "c": 1.4,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=100,c=2,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 100,
+            "c": 2.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=300,c=0.5,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 300,
+            "c": 0.5,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=300,c=1,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 300,
+            "c": 1.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=300,c=1.4,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 300,
+            "c": 1.4,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=300,c=2,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 300,
+            "c": 2.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=500,c=0.5,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 500,
+            "c": 0.5,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=500,c=1,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 500,
+            "c": 1.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=500,c=1.4,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 500,
+            "c": 1.4,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        },
+        "MCTSH(it=500,c=2,k=10,rd=4) vs Random": {
+          "subject": {
+            "kind": "mcts_heuristic",
+            "iterations": 500,
+            "c": 2.0,
+            "max_candidates": 10,
+            "rollout_depth": 4,
+            "root_policy": "visits"
+          },
+          "opponent": {
+            "kind": "random"
+          },
+          "match": "mcts_heuristic:iterations=100|300|500,c=0.5|1.0|1.4|2.0 vs random"
+        }
+      }
+    }
+  },
+  "completed_games": 480
+}
